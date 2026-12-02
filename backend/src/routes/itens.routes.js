@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const controller = require('../controllers/itens.controller');
-
+const autenticar = require('../middleware/auth.middleware');
 const router = express.Router();
 
 // Pasta das fotos: backend/uploads (criada automaticamente se não existir)
@@ -27,12 +27,18 @@ const upload = multer({
   }
 });
 
-router.get('/', controller.listar);                       // RF02, RF03
-router.get('/:id', controller.buscarPorId);               // RF04
-router.post('/', upload.single('foto'), controller.criar);        // RF01
-router.put('/:id', upload.single('foto'), controller.atualizar);  // RF05
-router.patch('/:id/situacao', controller.atualizarSituacao);      // RF06
-router.post('/:id/devolucao', controller.registrarDevolucao);     // RF07
-router.delete('/:id', controller.excluir);                        // RF08
+// Operações públicas
+router.get('/', controller.listar);
+router.get('/:id', controller.buscarPorId);
 
+// Operações exclusivas dos funcionários
+router.post('/', autenticar, upload.single('foto'), controller.criar);
+
+router.put('/:id', autenticar, upload.single('foto'), controller.atualizar);
+
+router.patch('/:id/situacao', autenticar, controller.atualizarSituacao);
+
+router.post('/:id/devolucao', autenticar, controller.registrarDevolucao);
+
+router.delete('/:id', autenticar, controller.excluir);
 module.exports = router;

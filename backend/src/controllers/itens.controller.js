@@ -72,9 +72,18 @@ async function criar(req, res) {
     const foto = req.file ? req.file.filename : null;
 
     const [resultado] = await pool.query(
-      `INSERT INTO itens (nome, descricao, categoria_id, local_encontrado, data_encontrado, foto)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [nome, descricao, categoria_id, local_encontrado, data_encontrado, foto]
+     `INSERT INTO itens
+ (nome, descricao, categoria_id, local_encontrado, data_encontrado, foto, cadastrado_por)
+ VALUES (?, ?, ?, ?, ?, ?, ?)`,
+[
+  nome,
+  descricao,
+  categoria_id,
+  local_encontrado,
+  data_encontrado,
+  foto,
+  req.funcionario.id
+]
     );
 
     res.status(201).json({ id: resultado.insertId, mensagem: 'Item cadastrado com sucesso' });
@@ -164,8 +173,13 @@ async function registrarDevolucao(req, res) {
     }
 
     await conexao.query(
-      'INSERT INTO devolucoes (item_id, nome_retirante, data_devolucao) VALUES (?, ?, ?)',
-      [req.params.id, nome_retirante, data_devolucao]
+      'INSERT INTO devolucoes (item_id, nome_retirante, data_devolucao, registrado_por) VALUES (?, ?, ?, ?)',
+[
+  req.params.id,
+  nome_retirante,
+  data_devolucao,
+  req.funcionario.id
+]
     );
     await conexao.query(
       "UPDATE itens SET situacao = 'devolvido' WHERE id = ?",

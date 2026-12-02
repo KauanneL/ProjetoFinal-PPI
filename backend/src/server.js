@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const itensRoutes = require('./routes/itens.routes');
-
+const authRoutes = require('./routes/auth.routes');
 const app = express();
 
 app.use(cors());
@@ -11,7 +11,7 @@ app.use(express.json());
 
 // Torna as fotos acessíveis pelo navegador: http://localhost:3000/uploads/arquivo.jpg
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
-
+app.use('/api/auth', authRoutes);
 app.use('/api/itens', itensRoutes);
 
 // Rota auxiliar: o Angular vai usar para preencher o <select> de categorias
