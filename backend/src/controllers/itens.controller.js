@@ -8,7 +8,7 @@ async function listar(req, res) {
 
     let sql = `
       SELECT i.id, i.nome, i.descricao, i.local_encontrado, i.data_encontrado,
-             i.foto, i.situacao, c.nome AS categoria
+             i.foto, i.situacao, c.nome AS categoria_nome
       FROM itens i
       JOIN categorias c ON c.id = i.categoria_id
       WHERE 1 = 1`;
@@ -41,7 +41,7 @@ async function listar(req, res) {
 async function buscarPorId(req, res) {
   try {
     const [linhas] = await pool.query(
-      `SELECT i.*, c.nome AS categoria,
+      `SELECT i.*, c.nome AS categoria_nome,
               d.nome_retirante, d.data_devolucao
        FROM itens i
        JOIN categorias c ON c.id = i.categoria_id
@@ -140,6 +140,12 @@ async function atualizarSituacao(req, res) {
     if (resultado.affectedRows === 0) {
       return res.status(404).json({ erro: 'Item não encontrado' });
     }
+
+    // se voltou a ficar disponível, a devolução anterior deixa de valer
+    if (situacao === 'disponivel') {
+      await pool.query('DELETE FROM devolucoes WHERE item_id = ?', [req.params.id]);
+    }
+
     res.json({ mensagem: 'Situação atualizada' });
   } catch (erro) {
     console.error(erro);
@@ -212,7 +218,20 @@ async function excluir(req, res) {
   }
 }
 
+// devoluções registradas (só para o apoio)
+async function listarDevolucoes(req, res) {
+  try {
+    const [devolucoes] = await pool.query(
+      'SELECT item_id, nome_retirante, data_devolucao FROM devolucoes'
+    );
+    res.json(devolucoes);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: 'Erro ao listar devoluções' });
+  }
+}
+
 module.exports = {
   listar, buscarPorId, criar, atualizar,
-  atualizarSituacao, registrarDevolucao, excluir
+  atualizarSituacao, registrarDevolucao, excluir, listarDevolucoes
 };

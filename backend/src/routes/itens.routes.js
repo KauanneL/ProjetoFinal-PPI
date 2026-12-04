@@ -28,6 +28,7 @@ const upload = multer({
 });
 
 // Operações públicas
+router.get('/devolucoes', autenticar, controller.listarDevolucoes);
 router.get('/', controller.listar);
 router.get('/:id', controller.buscarPorId);
 

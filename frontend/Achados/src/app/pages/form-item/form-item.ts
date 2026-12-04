@@ -72,9 +72,9 @@ export class FormItem implements OnInit {
       : this.service.criar(dados);
 
     requisicao.subscribe({
-      next: () => this.router.navigate(['/']),
-      error: () => {
-        this.erro.set('Não foi possível salvar o item. Tente novamente.');
+      next: () => this.router.navigate(['/apoio']),
+      error: (e) => {
+        this.erro.set(e.error?.erro || 'Não foi possível salvar o item. Tente novamente.');
         this.salvando.set(false);
       },
     });

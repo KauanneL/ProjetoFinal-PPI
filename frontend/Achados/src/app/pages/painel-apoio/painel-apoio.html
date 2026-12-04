@@ -1,1 +1,78 @@
-<p>painel-apoio works!</p>
+<div class="container py-4">
+  <h1 class="h3 mb-3">Painel do apoio</h1>
+
+  @if (erro()) {
+    <div class="alert alert-danger">{{ erro() }}</div>
+  }
+
+  @if (itemDevolucao(); as item) {
+    <form class="card card-body mb-3" (ngSubmit)="confirmarDevolucao()">
+      <h2 class="h5">Devolução de "{{ item.nome }}"</h2>
+
+      <label class="form-label" for="retirante">Quem retirou</label>
+      <input id="retirante" name="retirante" class="form-control mb-2"
+             [(ngModel)]="nomeRetirante" maxlength="100" required>
+
+      <label class="form-label" for="data">Data da devolução</label>
+      <input id="data" name="data" type="date" class="form-control mb-3"
+             [(ngModel)]="dataDevolucao" required>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Confirmar</button>
+        <button type="button" class="btn btn-outline-secondary"
+                (click)="itemDevolucao.set(null)">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Local</th>
+          <th>Encontrado em</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of itens(); track item.id) {
+          <tr>
+            <td>{{ item.nome }}</td>
+            <td>{{ item.local_encontrado }}</td>
+            <td>{{ item.data_encontrado | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+            <td>
+              {{ item.situacao === 'disponivel' ? 'Disponível' : 'Devolvido' }}
+              @if (item.situacao === 'devolvido' && devolucoes()[item.id]; as d) {
+                <div class="small text-muted">
+                  Retirado por {{ d.nome_retirante }}
+                  em {{ d.data_devolucao | date: 'dd/MM/yyyy' : 'UTC' }}
+                </div>
+              }
+            </td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary me-1"
+                 [routerLink]="['/apoio/editar', item.id]">Editar</a>
+
+              @if (item.situacao === 'disponivel') {
+                <button type="button" class="btn btn-sm btn-outline-success me-1"
+                        (click)="abrirDevolucao(item)">Registrar devolução</button>
+              } @else {
+                <button type="button" class="btn btn-sm btn-outline-secondary me-1"
+                        (click)="marcarDisponivel(item)">Marcar disponível</button>
+              }
+
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                      (click)="excluir(item)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">Nenhum item cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

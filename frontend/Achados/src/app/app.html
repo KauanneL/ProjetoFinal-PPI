@@ -5,9 +5,16 @@
       Perdeu? Achou!
     </a>
     <div class="d-flex gap-1">
-      <a class="topo-link" routerLink="/" routerLinkActive="ativo"
-         [routerLinkActiveOptions]="{ exact: true }">Itens</a>
+      <a class="topo-link" routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Itens</a>
+
+      @if (auth.estaAutenticado()) {
       <a class="topo-link" routerLink="/apoio/novo" routerLinkActive="ativo">Cadastrar item</a>
+      <a class="topo-link" routerLink="/apoio" routerLinkActive="ativo"
+        [routerLinkActiveOptions]="{ exact: true }">Painel</a>
+      <button type="button" class="topo-link border-0 bg-transparent" (click)="sair()">Sair</button>
+      } @else {
+      <a class="topo-link" routerLink="/login" routerLinkActive="ativo">Área do apoio</a>
+      }
     </div>
   </div>
 </nav>

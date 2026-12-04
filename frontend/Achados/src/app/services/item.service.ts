@@ -19,6 +19,12 @@ export interface Categoria {
   nome: string;
 }
 
+export interface Devolucao {
+  item_id: number;
+  nome_retirante: string;
+  data_devolucao: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ItemService {
   private http = inject(HttpClient);
@@ -62,4 +68,8 @@ export class ItemService {
   urlFoto(foto: string) {
     return `${API_URL}/uploads/${foto}`;
   }
+
+  listarDevolucoes() {
+  return this.http.get<Devolucao[]>(`${this.api}/devolucoes`);
+}
 }

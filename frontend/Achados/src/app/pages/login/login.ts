@@ -1,5 +1,4 @@
-
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,8 +15,8 @@ export class Login {
 
   email = '';
   senha = '';
-  erro = '';
-  carregando = false;
+  erro = signal('');
+  carregando = signal(false);
 
   constructor(
     private authService: AuthService,
@@ -25,17 +24,18 @@ export class Login {
   ) {}
 
   entrar(): void {
-    this.erro = '';
-    this.carregando = true;
+    this.erro.set('');
+    this.carregando.set(true);
 
     this.authService.login(this.email, this.senha).subscribe({
       next: () => {
-        this.carregando = false;
+        this.carregando.set(false);
         this.router.navigate(['/apoio']);
       },
       error: (erro) => {
-        this.carregando = false;
-        this.erro = erro.error?.erro || 'Não foi possível realizar o login.';
+        console.error(erro);
+        this.carregando.set(false);
+        this.erro.set(erro.error?.erro || 'Não foi possível realizar o login.');
       }
     });
   }
