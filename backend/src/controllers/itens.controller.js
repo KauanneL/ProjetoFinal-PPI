@@ -1,7 +1,6 @@
 const pool = require('../config/db');
 
-// RF02 + RF03: listar e buscar itens
-// Exemplos: GET /api/itens  |  GET /api/itens?busca=garrafa&categoria=2&situacao=disponivel
+
 async function listar(req, res) {
   try {
     const { busca, categoria, situacao } = req.query;
@@ -37,7 +36,7 @@ async function listar(req, res) {
   }
 }
 
-// RF04: detalhes de um item (inclui dados da devolução, se houver)
+
 async function buscarPorId(req, res) {
   try {
     const [linhas] = await pool.query(
@@ -60,7 +59,7 @@ async function buscarPorId(req, res) {
   }
 }
 
-// RF01: cadastrar item
+
 async function criar(req, res) {
   try {
     const { nome, descricao, categoria_id, local_encontrado, data_encontrado } = req.body;
@@ -69,7 +68,7 @@ async function criar(req, res) {
       return res.status(400).json({ erro: 'Preencha todos os campos obrigatórios' });
     }
 
-    const foto = req.file ? req.file.filename : null;
+    const foto = req.file ? req.file.filename : null; 
 
     const [resultado] = await pool.query(
      `INSERT INTO itens
@@ -93,7 +92,7 @@ async function criar(req, res) {
   }
 }
 
-// RF05: editar item
+
 async function atualizar(req, res) {
   try {
     const { nome, descricao, categoria_id, local_encontrado, data_encontrado } = req.body;
@@ -102,7 +101,7 @@ async function atualizar(req, res) {
       return res.status(400).json({ erro: 'Preencha todos os campos obrigatórios' });
     }
 
-    // Se veio foto nova, troca; se não, mantém a antiga (COALESCE)
+ 
     const foto = req.file ? req.file.filename : null;
 
     const [resultado] = await pool.query(
@@ -114,7 +113,7 @@ async function atualizar(req, res) {
     );
 
     if (resultado.affectedRows === 0) {
-      return res.status(404).json({ erro: 'Item não encontrado' });
+      return res.status(404).json({ erro: 'Item não encontrado' }); 
     }
     res.json({ mensagem: 'Item atualizado com sucesso' });
   } catch (erro) {
@@ -123,7 +122,7 @@ async function atualizar(req, res) {
   }
 }
 
-// RF06: atualizar situação (disponivel / devolvido)
+
 async function atualizarSituacao(req, res) {
   try {
     const { situacao } = req.body;
@@ -153,7 +152,7 @@ async function atualizarSituacao(req, res) {
   }
 }
 
-// RF07: registrar devolução
+
 async function registrarDevolucao(req, res) {
   const conexao = await pool.getConnection();
   try {
@@ -163,7 +162,7 @@ async function registrarDevolucao(req, res) {
       return res.status(400).json({ erro: 'Informe quem retirou e a data' });
     }
 
-    await conexao.beginTransaction();
+    await conexao.beginTransaction(); 
 
     const [item] = await conexao.query(
       'SELECT situacao FROM itens WHERE id = ?',
@@ -203,7 +202,7 @@ async function registrarDevolucao(req, res) {
   }
 }
 
-// RF08: excluir item
+
 async function excluir(req, res) {
   try {
     const [resultado] = await pool.query('DELETE FROM itens WHERE id = ?', [req.params.id]);
@@ -218,7 +217,7 @@ async function excluir(req, res) {
   }
 }
 
-// devoluções registradas (só para o apoio)
+
 async function listarDevolucoes(req, res) {
   try {
     const [devolucoes] = await pool.query(

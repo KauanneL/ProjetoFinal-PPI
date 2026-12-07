@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const readline = require('readline/promises');
 const { stdin, stdout } = require('process');
 
-const rl = readline.createInterface({ input: stdin, output: stdout });
+const rl = readline.createInterface({ input: stdin, output: stdout }); 
 
 async function criarFuncionario() {
   try {
@@ -22,7 +22,7 @@ async function criarFuncionario() {
       return;
     }
 
-    const senhaHash = await bcrypt.hash(senha, 12);
+    const senhaHash = await bcrypt.hash(senha, 12); 
 
     await pool.query(
       `INSERT INTO funcionarios (nome, email, senha_hash)

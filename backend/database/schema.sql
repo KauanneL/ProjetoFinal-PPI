@@ -1,11 +1,11 @@
--- Cria o banco com suporte a acentos e emojis
+
 CREATE DATABASE IF NOT EXISTS perdeu_achou
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE perdeu_achou;
 
--- Funcionários do apoio (quem gerencia o sistema)
+
 CREATE TABLE funcionarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
@@ -14,13 +14,13 @@ CREATE TABLE funcionarios (
   criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- Categorias dos objetos
+
 CREATE TABLE categorias (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(50) NOT NULL UNIQUE
 );
 
--- Itens encontrados
+
 CREATE TABLE itens (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
@@ -36,7 +36,7 @@ CREATE TABLE itens (
   FOREIGN KEY (cadastrado_por) REFERENCES funcionarios(id)
 );
 
--- Registro de devoluções
+
 CREATE TABLE devolucoes (
   id INT AUTO_INCREMENT PRIMARY KEY,
   item_id INT NOT NULL UNIQUE,
@@ -47,7 +47,7 @@ CREATE TABLE devolucoes (
   FOREIGN KEY (registrado_por) REFERENCES funcionarios(id)
 );
 
--- Categorias iniciais
+
 INSERT INTO categorias (nome) VALUES
   ('Mochila/Bolsa'), ('Garrafa/Marmita'), ('Roupa/Agasalho'),
   ('Material escolar'), ('Eletrônico'), ('Chave'),

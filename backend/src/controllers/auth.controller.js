@@ -1,12 +1,12 @@
 
 const pool = require('../config/db');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs'); 
+const jwt = require('jsonwebtoken'); 
 
-// Realizar login do funcionário
+
 async function login(req, res) {
   try {
-    const { email, senha } = req.body;
+    const { email, senha } = req.body; 
 
     if (!email || !senha) {
       return res.status(400).json({
@@ -14,9 +14,9 @@ async function login(req, res) {
       });
     }
 
-    const [funcionarios] = await pool.query(
+    const [funcionarios] = await pool.query( 
       'SELECT * FROM funcionarios WHERE email = ?',
-      [email.trim().toLowerCase()]
+      [email.trim().toLowerCase()] 
     );
 
     if (funcionarios.length === 0) {
@@ -46,7 +46,7 @@ async function login(req, res) {
       },
       process.env.JWT_SECRET,
       { expiresIn: '8h' }
-    );
+    ); 
 
     res.json({
       mensagem: 'Login realizado com sucesso',
@@ -56,7 +56,7 @@ async function login(req, res) {
         nome: funcionario.nome,
         email: funcionario.email
       }
-    });
+    }); 
 
   } catch (erro) {
     console.error(erro);

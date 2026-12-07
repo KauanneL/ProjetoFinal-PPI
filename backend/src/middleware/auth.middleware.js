@@ -1,8 +1,8 @@
 
-const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken'); 
 
 function autenticar(req, res, next) {
-  const autorizacao = req.headers.authorization;
+  const autorizacao = req.headers.authorization; 
 
   if (!autorizacao || !autorizacao.startsWith('Bearer ')) {
     return res.status(401).json({
@@ -10,13 +10,13 @@ function autenticar(req, res, next) {
     });
   }
 
-  const token = autorizacao.split(' ')[1];
+  const token = autorizacao.split(' ')[1]; 
 
   try {
     const dados = jwt.verify(
       token,
       process.env.JWT_SECRET
-    );
+    ); 
 
     req.funcionario = dados;
 
